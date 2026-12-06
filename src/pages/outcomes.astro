@@ -1,0 +1,26 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import { outcomes } from '../data/site';
+const posts = (await getCollection('posts', (p) => !p.data.draft)).sort((a, b) => +a.data.date - +b.data.date);
+---
+<Base title="Outcomes">
+  <h1>Outcomes</h1>
+  <p class="muted">Each entry is linked to the learning outcomes it shows evidence for — the raw material for the process reports. Empty outcomes = a gap to fill.</p>
+  <div class="section">
+    {outcomes.map((o) => {
+      const linked = posts.filter((p) => p.data.outcomes.includes(o.code));
+      return (
+        <div class="outcome-block" id={o.code}>
+          <div><span class="pill outcome">{o.code}</span></div>
+          <div>
+            <h3>{o.text}</h3>
+            {linked.length ? (
+              <ul>{linked.map((p) => <li><a href={`/blog/${p.id}`}>{p.data.title}</a> <span class="mono muted">{p.data.date.toISOString().slice(0, 10)}</span></li>)}</ul>
+            ) : <p class="muted mono">No evidence yet</p>}
+          </div>
+        </div>
+      );
+    })}
+  </div>
+</Base>

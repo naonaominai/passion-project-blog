@@ -1,0 +1,16 @@
+---
+import { Image } from 'astro:assets';
+import { categoryLabel } from '../data/site';
+const { post } = Astro.props;
+const d = post.data;
+---
+<a class="card" href={`/blog/${post.id}`} data-category={d.category} data-phase={d.phase}>
+  {d.cover && <Image src={d.cover} alt={d.coverAlt} width={600} />}
+  <div class="meta">
+    <span class={`pill phase-${d.phase}`}>{d.phase === 'passion' ? 'Passion project' : 'Exploration'}</span>
+    <span class="pill">{categoryLabel(d.category)}</span>
+  </div>
+  <h3>{d.title}</h3>
+  {d.summary && <p>{d.summary}</p>}
+  <span class="mono muted">{d.date.toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' })}</span>
+</a>

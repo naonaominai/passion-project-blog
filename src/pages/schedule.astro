@@ -1,0 +1,32 @@
+---
+import Base from '../layouts/Base.astro';
+import { milestones, phases, deliverables } from '../data/site';
+const fmt = (s: string) => new Date(s).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' });
+---
+<Base title="Schedule">
+  <h1>Schedule</h1>
+  <p class="muted">Edit the dates in <code>src/data/site.ts</code>. The weekly plan goes below as it takes shape.</p>
+
+  <section class="section">
+    <div class="section-head"><h2>Phases</h2></div>
+    <ul class="timeline">
+      {phases.map((p) => (
+        <li><span class="mono muted">{fmt(p.start)} → {fmt(p.end)}</span><strong>{p.label}</strong><span class="muted">{p.note}</span></li>
+      ))}
+    </ul>
+  </section>
+
+  <section class="section">
+    <div class="section-head"><h2>Milestones</h2></div>
+    <ul class="timeline">
+      {milestones.map((m) => (
+        <li><span class="mono muted">{fmt(m.date)}</span><strong>{m.title}</strong><span class="muted">{m.note}</span></li>
+      ))}
+    </ul>
+  </section>
+
+  <section class="section">
+    <div class="section-head"><h2>Deliverables</h2></div>
+    <ul>{deliverables.map((d) => <li>{d}</li>)}</ul>
+  </section>
+</Base>

@@ -1,0 +1,39 @@
+---
+import '../styles/global.css';
+import { site } from '../data/site';
+interface Props { title?: string; description?: string }
+const { title, description = site.tagline } = Astro.props;
+const full = title ? `${title} — ${site.title}` : site.title;
+const path = Astro.url.pathname.replace(/\/$/, '');
+const nav = [
+  ['/blog', 'Log'],
+  ['/outcomes', 'Outcomes'],
+  ['/schedule', 'Schedule'],
+  ['/about', 'About'],
+];
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content={description} />
+    <title>{full}</title>
+  </head>
+  <body>
+    <header class="site">
+      <div class="wrap">
+        <a class="brand" href="/">{site.title}</a>
+        <nav>
+          {nav.map(([href, label]) => (
+            <a href={href} aria-current={path.startsWith(href) ? 'page' : undefined}>{label}</a>
+          ))}
+        </nav>
+      </div>
+    </header>
+    <main class="wrap"><slot /></main>
+    <footer class="site">
+      <div class="wrap mono">{site.author} · Devine · Visual Digital Design</div>
+    </footer>
+  </body>
+</html>
