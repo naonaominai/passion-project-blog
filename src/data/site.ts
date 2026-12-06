@@ -1,7 +1,7 @@
 export const site = {
   title: 'Passion Project',
   author: 'Naomi',
-  tagline: 'A process log — what I read, who I talk to, what I try, and what breaks.',
+  tagline: 'Research, experiments and iterations from my Passion Project at Devine.',
 };
 
 // Key dates. Edit freely.
