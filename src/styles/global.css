@@ -119,3 +119,81 @@ main > p.muted, main > h1 + p { margin: var(--s2) 0 0; max-width: 56ch; }
   .stats { gap: var(--s4); }
   .timeline li, .outcome-block { grid-template-columns: 1fr; gap: 4px; }
 }
+
+/* ───────────── 2000s layer ─────────────
+   GirlSense-ish: charcoal top bar, pink rounded panels, bubbly headers.
+   Delete this block to go back to plain minimal. */
+:root {
+  --accent: #ec3f8c;
+  --pink: #ff6fae;
+  --pink-light: #ffd6e8;
+  --pink-pale: #fff2f8;
+  --lav: #f1ecfb;
+  --charcoal: #3d3b44;
+  --line: #f6c6dc;
+  --font: 'Trebuchet MS', 'Lucida Grande', Verdana, sans-serif;
+}
+body { background: linear-gradient(180deg, var(--lav), #fbf8ff 400px) fixed; }
+h1, h2, h3 { letter-spacing: -0.01em; }
+
+/* top bar */
+header.site { background: linear-gradient(180deg, #57545f, var(--charcoal)); border-bottom: 3px solid var(--pink); backdrop-filter: none; }
+header.site .brand { color: #fff; font-size: 1.35rem; font-weight: 700; }
+header.site .brand::after { content: none; }
+header.site .brand:hover { color: var(--pink-light); }
+header.site nav { gap: 6px; }
+header.site nav a { color: var(--pink-light); font-weight: 700; font-size: .85rem; text-transform: uppercase; letter-spacing: .03em; padding: 6px 12px; border-radius: 8px; }
+header.site nav a:hover { color: #fff; background: rgba(255,255,255,.08); }
+header.site nav a[aria-current='page'] { color: #fff; background: var(--accent); box-shadow: inset 0 1px 0 rgba(255,255,255,.35); padding-bottom: 6px; }
+
+/* hero */
+.hero h1 { color: var(--accent); }
+.hero p.lead { color: #7a6f86; }
+.stats { border-top: 0; padding-top: 0; gap: var(--s2); }
+.stat {
+  min-width: 170px; text-align: center; padding: 14px 22px;
+  background: #fff; border: 3px solid var(--pink); border-radius: 18px;
+  box-shadow: 0 0 0 4px var(--pink-light);
+}
+.stat b { color: var(--ink); font-size: 2rem; }
+.stat .label { color: var(--accent); font-weight: 700; text-transform: uppercase; font-size: .78rem; letter-spacing: .04em; }
+.stat:last-child b { color: var(--accent); }
+
+/* section headers as pink tabs */
+.section-head {
+  background: linear-gradient(180deg, var(--pink), var(--accent)); color: #fff;
+  padding: 10px 20px; border-radius: 16px 16px 0 0; margin-bottom: 0; align-items: center;
+}
+.section-head h2 { font-size: 1.15rem; font-weight: 700; }
+.section-head a, .section-head a:hover { color: #fff; font-weight: 700; font-size: .85rem; }
+.section-head a:hover { text-decoration: underline; }
+.section-head + * { background: #fff; border: 3px solid var(--pink); border-top: 0; border-radius: 0 0 16px 16px; padding: var(--s3); }
+
+/* pills / buttons */
+.pill { background: #fff; border: 2px solid var(--line); color: var(--accent); font-weight: 700; }
+.pill.phase-passion, .filters button.pill[aria-pressed='true'] { background: var(--accent); border-color: var(--accent); color: #fff; }
+a.pill:hover, .filters button.pill:hover { border-color: var(--accent); }
+
+/* cards = little boutique boxes */
+.card { border: 2px solid var(--line); border-radius: 16px; background: #fff; }
+.card:hover { border-color: var(--accent); box-shadow: 0 0 0 4px var(--pink-light); transform: none; }
+.card h3 { color: var(--accent); font-weight: 700; }
+.card img { border-radius: 14px 14px 0 0; }
+
+/* list rows with soft pink stripes */
+.timeline li { border-top: 0; padding: 12px 14px; border-radius: 10px; }
+.timeline li:nth-child(odd) { background: var(--pink-pale); }
+.timeline strong { color: var(--ink); }
+.timeline li.next strong::after { background: var(--accent); color: #fff; }
+.outcome-block { border-top: 0; padding: var(--s3); border-radius: 14px; margin-bottom: 4px; }
+.outcome-block:nth-child(odd) { background: var(--pink-pale); }
+.outcome-block li a, .prose a { color: var(--accent); font-weight: 700; }
+
+/* posts */
+.post { background: #fff; border: 3px solid var(--pink); border-radius: 22px; padding: clamp(24px, 5vw, 48px); box-shadow: 0 0 0 5px var(--pink-light); }
+.post h1 { color: var(--accent); }
+.prose blockquote { border-left: 0; background: var(--pink-pale); padding: 14px 20px; border-radius: 12px; color: #6e5f7c; }
+.post .section { border-top: 2px dashed var(--line); }
+
+footer.site { border-top: 3px solid var(--pink); background: var(--charcoal); color: var(--pink-light); }
+::selection { background: var(--pink-light); color: var(--ink); }
