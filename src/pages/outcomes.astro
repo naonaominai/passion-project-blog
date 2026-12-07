@@ -1,7 +1,7 @@
 ---
 import { getCollection } from 'astro:content';
 import Base from '../layouts/Base.astro';
-import { outcomes } from '../data/site';
+import { outcomes, url } from '../data/site';
 const posts = (await getCollection('posts', (p) => !p.data.draft)).sort((a, b) => +a.data.date - +b.data.date);
 ---
 <Base title="Outcomes">
@@ -16,7 +16,7 @@ const posts = (await getCollection('posts', (p) => !p.data.draft)).sort((a, b) =
           <div>
             <h3>{o.text}</h3>
             {linked.length ? (
-              <ul>{linked.map((p) => <li><a href={`/blog/${p.id}`}>{p.data.title}</a> <span class="mono muted">{p.data.date.toISOString().slice(0, 10)}</span></li>)}</ul>
+              <ul>{linked.map((p) => <li><a href={url(`/blog/${p.id}`)}>{p.data.title}</a> <span class="mono muted">{p.data.date.toISOString().slice(0, 10)}</span></li>)}</ul>
             ) : <p class="muted mono">No evidence yet</p>}
           </div>
         </div>

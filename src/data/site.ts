@@ -57,3 +57,5 @@ export const outcomes = [
 ] as const;
 
 export const categoryLabel = (id: string) => categories.find((c) => c.id === id)?.label ?? id;
+
+export const url = (path: string) => import.meta.env.BASE_URL.replace(/\/$/, '') + path;

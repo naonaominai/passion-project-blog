@@ -2,7 +2,7 @@
 import { getCollection } from 'astro:content';
 import Base from '../layouts/Base.astro';
 import PostCard from '../components/PostCard.astro';
-import { site, milestones } from '../data/site';
+import { site, milestones, url } from '../data/site';
 
 const posts = (await getCollection('posts', (p) => !p.data.draft)).sort((a, b) => +b.data.date - +a.data.date);
 const today = new Date().toISOString().slice(0, 10);
@@ -23,12 +23,12 @@ const outcomesCovered = new Set(posts.flatMap((p) => p.data.outcomes)).size;
   </section>
 
   <section class="section">
-    <div class="section-head"><h2>Latest</h2><a class="mono" href="/blog">All entries →</a></div>
+    <div class="section-head"><h2>Latest</h2><a class="mono" href={url('/blog')}>All entries →</a></div>
     {posts.length ? <div class="grid">{posts.slice(0, 6).map((p) => <PostCard post={p} />)}</div> : <p class="muted">Nothing yet.</p>}
   </section>
 
   <section class="section">
-    <div class="section-head"><h2>Timeline</h2><a class="mono" href="/schedule">Schedule →</a></div>
+    <div class="section-head"><h2>Timeline</h2><a class="mono" href={url('/schedule')}>Schedule →</a></div>
     <ul class="timeline">
       {milestones.map((m, i) => (
         <li class:list={[m.date < today && 'past', i === nextIdx && 'next']}>
