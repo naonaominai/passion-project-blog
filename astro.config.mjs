@@ -1,4 +1,8 @@
+// @ts-check
 import { defineConfig } from 'astro/config';
 
-// Set `site` (and `base` if hosted under a sub-path, e.g. GitHub Pages) when you deploy.
-export default defineConfig({});
+// https://astro.build/config
+export default defineConfig({
+    site: 'https://naonaominai.github.io',
+    base: '/',
+});
