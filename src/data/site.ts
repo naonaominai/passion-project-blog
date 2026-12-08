@@ -11,7 +11,7 @@ export const phases = [
 ];
 
 export const milestones = [
-  { date: '2026-12-05', title: 'Pitch day', note: 'Pitch what I will work on. Reflect afterwards and discuss with coach.' },
+  { date: '2026-12-10', title: 'Pitch day', note: 'Pitch what I will work on. Reflect afterwards and discuss with coach.' },
   { date: '2027-01-08', title: 'Passion Project starts', note: 'Week of 8 January.' },
   { date: '2027-02-01', title: 'Final presentation rehearsal', note: 'Week before: present as for the external jury.' },
   { date: '2027-02-08', title: 'External jury', note: 'Week of 8 February. Submit presentation, source files, final core project statement & process report.' },
