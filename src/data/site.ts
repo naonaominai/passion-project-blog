@@ -39,6 +39,7 @@ export const categories = [
   { id: 'feedback', label: 'Feedback' },
   { id: 'method', label: 'Method & planning' },
   { id: 'reflection', label: 'Reflection' },
+  { id: 'ideation', label: 'Brainstorm / ideation' },
 ] as const;
 
 export const outcomes = [
