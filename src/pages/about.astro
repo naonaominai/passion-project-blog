@@ -3,9 +3,16 @@ import Base from "../layouts/Base.astro";
 ---
 
 <Base title="About">
-  <div class="post">
+  <section class="page-intro">
     <h1>About</h1>
-    <div class="prose">
+    <p>The process blog for my Passion Project at Devine (Visual Design).</p>
+  </section>
+
+  <div class="cols sticky">
+    <div class="col-main">
+      <section class="box">
+        <div class="box-head"><h2>Overview</h2></div>
+        <div class="box-body prose">
       <p>
         This is the process blog for my Passion Project at Devine (Visual
         Design). The module asks me to pick a topic I care about, turn it into a
@@ -37,15 +44,6 @@ import Base from "../layouts/Base.astro";
         UI, and sound design work together to build tension and suggest a story.
       </p>
 
-      <h2>Research question</h2>
-      <p>
-        <em>
-          How can I recreate the PS1 horror aesthetic in Blender and combine it
-          with game UI and sound design to build tension and suggest a story in
-          a one-minute trailer for a fictional game?
-        </em>
-      </p>
-
       <h2>Who is it for?</h2>
       <p>
         Fans of indie and retro horror games, and people who are nostalgic for
@@ -72,9 +70,28 @@ import Base from "../layouts/Base.astro";
           animation
         </li>
       </ul>
+        </div>
+      </section>
+    </div>
 
-      <h2>Deliverables</h2>
-      <ul>
+    <aside class="col-side">
+      <section class="box">
+        <div class="box-head"><h2>Research question</h2></div>
+        <div class="box-body research-q">
+      <p>
+        <em>
+          How can I recreate the PS1 horror aesthetic in Blender and combine it
+          with game UI and sound design to build tension and suggest a story in
+          a one-minute trailer for a fictional game?
+        </em>
+      </p>
+        </div>
+      </section>
+
+      <section class="box">
+        <div class="box-head"><h2>Deliverables</h2></div>
+        <div class="check-list-wrap">
+      <ul class="check-list">
         <li>A teaser trailer of ± 1 minute, in 16:9, with sound design</li>
         <li>A title screen for the game</li>
         <li>
@@ -88,11 +105,17 @@ import Base from "../layouts/Base.astro";
         <li>Character design</li>
         <li>This process blog</li>
       </ul>
+        </div>
+      </section>
 
-      <h2>Inspiration</h2>
+      <section class="box">
+        <div class="box-head"><h2>Inspiration</h2></div>
+        <div class="box-body">
       <p>
         Chilla's Art, Puppet Combo and Silent Hill, among others.
       </p>
-    </div>
+        </div>
+      </section>
+    </aside>
   </div>
 </Base>

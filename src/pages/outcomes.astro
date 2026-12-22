@@ -1,26 +1,68 @@
 ---
 import { getCollection } from 'astro:content';
 import Base from '../layouts/Base.astro';
-import { outcomes, url } from '../data/site';
+import { outcomes, catStyle, categoryLabel, url } from '../data/site';
 const posts = (await getCollection('posts', (p) => !p.data.draft)).sort((a, b) => +a.data.date - +b.data.date);
+const linkedTo = (code: string) => posts.filter((p) => p.data.outcomes.includes(code));
+const gaps = outcomes.filter((o) => linkedTo(o.code).length === 0);
+const covered = outcomes.length - gaps.length;
+const pct = Math.round((covered / outcomes.length) * 100);
+const fmt = (d: Date) => d.toLocaleDateString('en-GB', { day: 'numeric', month: 'short' });
 ---
 <Base title="Outcomes">
-  <h1>Outcomes</h1>
-  <p class="muted">Each entry is linked to the learning outcomes it shows evidence for — the raw material for the process reports. Empty outcomes = a gap to fill.</p>
-  <div class="section">
-    {outcomes.map((o) => {
-      const linked = posts.filter((p) => p.data.outcomes.includes(o.code));
-      return (
-        <div class="outcome-block" id={o.code}>
-          <div><span class="pill outcome">{o.code}</span></div>
-          <div>
-            <h3>{o.text}</h3>
-            {linked.length ? (
-              <ul>{linked.map((p) => <li><a href={url(`/blog/${p.id}`)}>{p.data.title}</a> <span class="mono muted">{p.data.date.toISOString().slice(0, 10)}</span></li>)}</ul>
-            ) : <p class="muted mono">No evidence yet</p>}
-          </div>
-        </div>
-      );
-    })}
+  <section class="page-intro">
+    <h1>Outcomes</h1>
+    <p>Each entry is linked to the learning outcomes it shows evidence for: the raw material for the process reports.</p>
+  </section>
+
+  <div class="cols sticky">
+    <div class="col-main">
+      <section class="box">
+        <div class="box-head"><h2>Learning outcomes</h2><span>{covered} of {outcomes.length} covered</span></div>
+        <ul class="outcome-list">
+          {outcomes.map((o) => {
+            const linked = linkedTo(o.code);
+            return (
+              <li id={o.code} class:list={[linked.length === 0 && 'is-gap']}>
+                <div class="outcome-top">
+                  <span class="pill outcome">{o.code}</span>
+                  <span class="outcome-count">{linked.length ? `${linked.length} ${linked.length === 1 ? 'entry' : 'entries'}` : 'No evidence yet'}</span>
+                </div>
+                <p class="outcome-text">{o.text}</p>
+                {linked.length > 0 && (
+                  <ul class="evidence">
+                    {linked.map((p) => (
+                      <li>
+                        <a href={url(`/blog/${p.id}`)} style={catStyle(p.data.category)}>
+                          <span class="dot" title={categoryLabel(p.data.category)}></span>
+                          <span class="title">{p.data.title}</span>
+                          <span class="date">{fmt(p.data.date)}</span>
+                        </a>
+                      </li>
+                    ))}
+                  </ul>
+                )}
+              </li>
+            );
+          })}
+        </ul>
+      </section>
+    </div>
+
+    <aside class="col-side">
+      <section class="box">
+        <div class="box-head"><h2>Progress</h2></div>
+        <p class="progress-label"><b>{covered}</b> of {outcomes.length} covered</p>
+        <div class="progress" role="progressbar" aria-valuenow={pct} aria-valuemin="0" aria-valuemax="100"><span style={`width:${pct}%`}></span></div>
+      </section>
+      {gaps.length > 0 && (
+        <section class="box">
+          <div class="box-head"><h2>Gaps to fill</h2><span>{gaps.length}</span></div>
+          <ul class="gap-list">
+            {gaps.map((o) => <li><a href={`#${o.code}`}><b>{o.code}</b><span>{o.text}</span></a></li>)}
+          </ul>
+        </section>
+      )}
+    </aside>
   </div>
 </Base>

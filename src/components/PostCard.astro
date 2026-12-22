@@ -7,10 +7,9 @@ const d = post.data;
 <a class="card" href={url(`/blog/${post.id}`)} data-category={d.category} data-phase={d.phase} data-date={+d.date}>
   {d.cover && <Image src={d.cover} alt={d.coverAlt} width={600} />}
   <div class="meta">
-    <span class={`pill phase-${d.phase}`}>{d.phase === 'passion' ? 'Passion project' : 'Exploration'}</span>
     <span class="pill cat" style={catStyle(d.category)}>{categoryLabel(d.category)}</span>
   </div>
   <h3>{d.title}</h3>
   {d.summary && <p>{d.summary}</p>}
-  <span class="mono muted">{d.date.toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' })}</span>
+  <span class="mono muted card-foot">{d.date.toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' })}<span class={`phase phase-${d.phase}`}>{d.phase === 'passion' ? 'Passion project' : 'Exploration'}</span></span>
 </a>

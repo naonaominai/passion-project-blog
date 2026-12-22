@@ -9,23 +9,30 @@ const count = (id: string) => posts.filter((p) => p.data.category === id).length
 const used = categories.filter((c) => count(c.id) > 0);
 ---
 <Base title="Log">
-  <h1>Log</h1>
-  <p class="muted">Everything I read, try, test and learn.</p>
-  <div class="log-tools">
-    <div class="filters" id="filters">
-      <button class="pill" data-cat="all" aria-pressed="true">All <span class="count">{posts.length}</span></button>
-      {used.map((c) => <button class="pill cat" style={catStyle(c.id)} title={c.hint} data-cat={c.id} aria-pressed="false">{c.label} <span class="count">{count(c.id)}</span></button>)}
+  <section class="page-intro">
+    <h1>Log</h1>
+    <p>Everything I read, try, test and learn.</p>
+  </section>
+  <section class="box">
+    <div class="box-head">
+      <h2>All entries</h2>
+      <label class="sort">
+        <span>Sort</span>
+        <select id="sort">
+          <option value="desc">Newest first</option>
+          <option value="asc">Oldest first</option>
+        </select>
+      </label>
     </div>
-    <label class="sort">
-      <span class="muted">Sort</span>
-      <select id="sort">
-        <option value="desc">Newest first</option>
-        <option value="asc">Oldest first</option>
-      </select>
-    </label>
-  </div>
-  <div class="grid" id="posts">{posts.map((p) => <PostCard post={p} />)}</div>
-  <p id="empty" class="muted" hidden>No entries in this category yet.</p>
+    <div class="box-body">
+      <div class="filters" id="filters">
+        <button class="pill" data-cat="all" aria-pressed="true">All <span class="count">{posts.length}</span></button>
+        {used.map((c) => <button class="pill cat" style={catStyle(c.id)} title={c.hint} data-cat={c.id} aria-pressed="false">{c.label} <span class="count">{count(c.id)}</span></button>)}
+      </div>
+      <div class="grid" id="posts">{posts.map((p) => <PostCard post={p} />)}</div>
+      <p id="empty" class="muted" hidden>No entries in this category yet.</p>
+    </div>
+  </section>
 </Base>
 <script>
   const buttons = document.querySelectorAll<HTMLButtonElement>('#filters button');
@@ -46,6 +53,10 @@ const used = categories.filter((c) => count(c.id) > 0);
       empty.hidden = n > 0;
     })
   );
+
+  // Open with a category already selected, e.g. /blog?cat=research (used by the front page)
+  const initial = new URLSearchParams(location.search).get('cat');
+  if (initial) Array.from(buttons).find((b) => b.dataset.cat === initial)?.click();
 
   sort.addEventListener('change', () => {
     const dir = sort.value === 'asc' ? 1 : -1;

@@ -1,40 +1,107 @@
 ---
 import { getCollection } from 'astro:content';
+import { Image } from 'astro:assets';
 import Base from '../layouts/Base.astro';
-import PostCard from '../components/PostCard.astro';
-import { site, milestones, url } from '../data/site';
+import { site, milestones, categories, outcomes, catStyle, categoryLabel, url } from '../data/site';
 
 const posts = (await getCollection('posts', (p) => !p.data.draft)).sort((a, b) => +b.data.date - +a.data.date);
+const [featured, ...rest] = posts;
+const recent = rest.slice(0, 7);
+
 const today = new Date().toISOString().slice(0, 10);
-const nextIdx = milestones.findIndex((m) => m.date >= today);
+const upcoming = milestones.filter((m) => m.date >= today);
 const jury = new Date('2027-02-08');
 const daysToJury = Math.ceil((+jury - Date.now()) / 864e5);
+
+const count = (id: string) => posts.filter((p) => p.data.category === id).length;
+const covered = new Set(posts.flatMap((p) => p.data.outcomes));
+const pct = Math.round((covered.size / outcomes.length) * 100);
+
+const fmt = (d: Date, opts: Intl.DateTimeFormatOptions = { day: 'numeric', month: 'short', year: 'numeric' }) =>
+  d.toLocaleDateString('en-GB', opts);
 ---
 <Base>
-  <section class="hero">
+  <section class="page-intro">
     <h1>{site.title}</h1>
-    <p class="lead">{site.tagline}</p>
-    <div class="stats">
-      <div class="stat"><b>{posts.length}</b><span class="label muted">Entries</span></div>
-      {daysToJury > 0 && <div class="stat"><b>{daysToJury}</b><span class="label muted">Days to jury (8 Feb)</span></div>}
+    <p>{site.tagline}</p>
+  </section>
+
+  <div class="cols">
+    <div class="col-main">
+      {featured && (
+        <section class="box">
+          <div class="box-head"><h2>Newest entry</h2><span>{fmt(featured.data.date)}</span></div>
+          <a class="featured" href={url(`/blog/${featured.id}`)}>
+            {featured.data.cover && <Image src={featured.data.cover} alt={featured.data.coverAlt} width={900} />}
+            <div class="meta">
+              <span class={`pill phase-${featured.data.phase}`}>{featured.data.phase === 'passion' ? 'Passion project' : 'Exploration'}</span>
+              <span class="pill cat" style={catStyle(featured.data.category)}>{categoryLabel(featured.data.category)}</span>
+            </div>
+            <h3>{featured.data.title}</h3>
+            {featured.data.summary && <p>{featured.data.summary}</p>}
+            <span class="more">Read entry →</span>
+          </a>
+        </section>
+      )}
+
+      {recent.length > 0 && (
+        <section class="box">
+          <div class="box-head"><h2>Recent entries</h2><a href={url('/blog')}>All {posts.length} entries →</a></div>
+          <ul class="entry-list">
+            {recent.map((p) => (
+              <li>
+                <a href={url(`/blog/${p.id}`)} style={catStyle(p.data.category)}>
+                  <span class="dot" title={categoryLabel(p.data.category)}></span>
+                  <span class="title">{p.data.title}</span>
+                  <span class="cat-name">{categoryLabel(p.data.category)}</span>
+                  <span class="date">{fmt(p.data.date, { day: 'numeric', month: 'short' })}</span>
+                </a>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
     </div>
-  </section>
 
-  <section class="section">
-    <div class="section-head"><h2>Latest</h2><a class="mono" href={url('/blog')}>All entries →</a></div>
-    {posts.length ? <div class="grid">{posts.slice(0, 6).map((p) => <PostCard post={p} />)}</div> : <p class="muted">Nothing yet.</p>}
-  </section>
+    <aside class="col-side">
+      {daysToJury > 0 && (
+        <section class="box countdown">
+          <b>{daysToJury}</b>
+          <span>days to the jury</span>
+          <small>8 Feb 2027 · {posts.length} entries so far</small>
+        </section>
+      )}
 
-  <section class="section">
-    <div class="section-head"><h2>Timeline</h2><a class="mono" href={url('/schedule')}>Schedule →</a></div>
-    <ul class="timeline">
-      {milestones.map((m, i) => (
-        <li class:list={[m.date < today && 'past', i === nextIdx && 'next']}>
-          <span class="mono muted">{new Date(m.date).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' })}</span>
-          <strong>{m.title}</strong>
-          <span class="muted">{m.note}</span>
-        </li>
-      ))}
-    </ul>
-  </section>
+      <section class="box">
+        <div class="box-head"><h2>Up next</h2><a href={url('/schedule')}>Schedule →</a></div>
+        <ul class="next-list">
+          {upcoming.map((m, i) => (
+            <li class:list={[i === 0 && 'is-next']}>
+              <span class="date">{fmt(new Date(m.date), { day: 'numeric', month: 'short' })}</span>
+              <span class="title">{m.title}</span>
+            </li>
+          ))}
+        </ul>
+      </section>
+
+      <section class="box">
+        <div class="box-head"><h2>Categories</h2></div>
+        <ul class="cat-list">
+          {categories.map((c) => (
+            <li>
+              <a class="pill cat" style={catStyle(c.id)} href={url(`/blog?cat=${c.id}`)}>
+                {c.label} <span class="count">{count(c.id)}</span>
+              </a>
+            </li>
+          ))}
+        </ul>
+      </section>
+
+      <section class="box">
+        <div class="box-head"><h2>Learning outcomes</h2><a href={url('/outcomes')}>View →</a></div>
+        <p class="progress-label"><b>{covered.size}</b> of {outcomes.length} covered</p>
+        <div class="progress" role="progressbar" aria-valuenow={pct} aria-valuemin="0" aria-valuemax="100"><span style={`width:${pct}%`}></span></div>
+      </section>
+    </aside>
+  </div>
 </Base>

@@ -2,30 +2,50 @@
 import Base from '../layouts/Base.astro';
 import { milestones, phases, deliverables } from '../data/site';
 const fmt = (s: string) => new Date(s).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' });
+const today = new Date().toISOString().slice(0, 10);
+const nextIdx = milestones.findIndex((m) => m.date >= today);
+const currentPhase = phases.find((p) => p.start <= today && today <= p.end);
 ---
 <Base title="Schedule">
-  <h1>Schedule</h1>
-
-  <section class="section">
-    <div class="section-head"><h2>Phases</h2></div>
-    <ul class="timeline">
-      {phases.map((p) => (
-        <li><span class="mono muted">{fmt(p.start)} → {fmt(p.end)}</span><strong>{p.label}</strong><span class="muted">{p.note}</span></li>
-      ))}
-    </ul>
+  <section class="page-intro">
+    <h1>Schedule</h1>
+    <p>Phases, milestones and everything I need to hand in.</p>
   </section>
 
-  <section class="section">
-    <div class="section-head"><h2>Milestones</h2></div>
-    <ul class="timeline">
-      {milestones.map((m) => (
-        <li><span class="mono muted">{fmt(m.date)}</span><strong>{m.title}</strong><span class="muted">{m.note}</span></li>
-      ))}
-    </ul>
-  </section>
+  <div class="cols">
+    <div class="col-main">
+      <section class="box">
+        <div class="box-head"><h2>Milestones</h2></div>
+        <ul class="timeline box-list">
+          {milestones.map((m, i) => (
+            <li class:list={[m.date < today && 'past', i === nextIdx && 'next']}>
+              <span class="mono muted">{fmt(m.date)}</span>
+              <strong>{m.title}</strong>
+              <span class="muted">{m.note}</span>
+            </li>
+          ))}
+        </ul>
+      </section>
 
-  <section class="section">
-    <div class="section-head"><h2>Deliverables</h2></div>
-    <ul>{deliverables.map((d) => <li>{d}</li>)}</ul>
-  </section>
+      <section class="box">
+        <div class="box-head"><h2>Phases</h2></div>
+        <ul class="timeline box-list">
+          {phases.map((p) => (
+            <li class:list={[p.end < today && 'past', p === currentPhase && 'now']}>
+              <span class="mono muted">{fmt(p.start)} →<br />{fmt(p.end)}</span>
+              <strong>{p.label}</strong>
+              <span class="muted">{p.note}</span>
+            </li>
+          ))}
+        </ul>
+      </section>
+    </div>
+
+    <aside class="col-side">
+      <section class="box">
+        <div class="box-head"><h2>Deliverables</h2><span>{deliverables.length}</span></div>
+        <ul class="check-list">{deliverables.map((d) => <li>{d}</li>)}</ul>
+      </section>
+    </aside>
+  </div>
 </Base>
