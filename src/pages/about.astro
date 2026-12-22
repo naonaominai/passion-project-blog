@@ -1,119 +1,153 @@
 ---
+import { Image } from "astro:assets";
 import Base from "../layouts/Base.astro";
+
+import sb01 from "../assets/about/styleboard-01.png";
+import sb02 from "../assets/about/styleboard-02.png";
+import sb03 from "../assets/about/styleboard-03.png";
+import sb04 from "../assets/about/styleboard-04.png";
+import sb05 from "../assets/about/styleboard-05.png";
+import sb07 from "../assets/about/styleboard-07.png";
+
+const styleboard = [
+  { src: sb01, alt: "Dark, grainy corridor lit only by a lighter in the player's hand" },
+  { src: sb02, alt: "Resident Evil hallway with floral wallpaper and the subtitle 'Creepy stuff.'" },
+  { src: sb03, alt: "Silent Hill character standing at night next to a red car with its headlights on" },
+  { src: sb04, alt: "Low-poly girl in a green shirt holding a flashlight in a dim wooden hallway" },
+  { src: sb07, alt: "Silent Hill inventory menu showing a hyper spray, first aid kit and other items" },
+  { src: sb05, alt: "Pixelated convenience store with green walls and a grimy back door" },
+];
 ---
 
 <Base title="About">
   <section class="page-intro">
     <h1>About</h1>
-    <p>The process blog for my Passion Project at Devine (Visual Design).</p>
   </section>
 
   <div class="cols sticky">
     <div class="col-main">
       <section class="box">
-        <div class="box-head"><h2>Overview</h2></div>
+        <div class="box-head">
+          <h2>Styleboard</h2>
+          <span>{styleboard.length} references</span>
+        </div>
+        <div class="mood-grid">
+          {styleboard.map((img) => (
+            <Image src={img.src} alt={img.alt} width={600} />
+          ))}
+        </div>
+      </section>
+
+      <section class="box">
+        <div class="box-head">
+          <h2>Overview</h2>
+        </div>
         <div class="box-body prose">
-      <p>
-        This is the process blog for my Passion Project at Devine (Visual
-        Design). The module asks me to pick a topic I care about, turn it into a
-        research question, and design something that goes beyond what the
-        curriculum taught me.
-      </p>
+          <p>
+            This is the process blog for my Passion Project at Devine (Visual
+            Design). The module asks me to pick a topic I care about, turn it
+            into a research question, and design something that goes beyond what
+            the curriculum taught me.
+          </p>
 
-      <h2>The project</h2>
-      <p>
-        I'm creating a one-minute cinematic teaser trailer for a fictional
-        PS1-style horror game. My starting point is a fascination with the look
-        of late-90s/early-2000s horror games: low-poly models, wobbly textures,
-        fog and grainy video. Even though these games are so technically limited
-        and lo-fi, they feel more unsettling than modern realistic graphics.
-        Around the trailer I'll design parts of the game itself: its world, a
-        short story, a title screen, UI and a Steam page.
-      </p>
+          <h2>The project</h2>
+          <p>
+            I'm creating a one-minute cinematic teaser trailer for a fictional
+            PS1-style horror game. My starting point is a fascination with the
+            look of late-90s/early-2000s horror games: low-poly models, wobbly
+            textures, fog and grainy video. Even though these games are so
+            technically limited and lo-fi, they feel more unsettling than modern
+            realistic graphics. Around the trailer I'll design parts of the game
+            itself: its world, a short story, a title screen, UI and a Steam
+            page.
+          </p>
 
-      <h2>Core project statement</h2>
-      <p>
-        The PS1 aesthetic is making a comeback: indie developers are
-        deliberately creating games that look like they're from the late '90s
-        and early 2000s, and a growing community is following them. What makes
-        that look so eerie is precisely what it doesn't show. Fog, blurry
-        textures, and jagged polygons leave room for your imagination to fill in
-        the gaps. For my passion project, I'm creating a one-minute trailer for a
-        fictional PS1 horror game, presented on a Steam page. I'm exploring how
-        to replicate this look in Blender, and how technical limitations, game
-        UI, and sound design work together to build tension and suggest a story.
-      </p>
+          <h2>Core project statement</h2>
+          <p>
+            The PS1 aesthetic is making a comeback: indie developers are
+            deliberately creating games that look like they're from the late
+            '90s and early 2000s, and a growing community is following them.
+            What makes that look so eerie is precisely what it doesn't show.
+            Fog, blurry textures, and jagged polygons leave room for your
+            imagination to fill in the gaps. For my passion project, I'm
+            creating a one-minute trailer for a fictional PS1 horror game,
+            presented on a Steam page. I'm exploring how to replicate this look
+            in Blender, and how technical limitations, game UI, and sound design
+            work together to build tension and suggest a story.
+          </p>
 
-      <h2>Who is it for?</h2>
-      <p>
-        Fans of indie and retro horror games, and people who are nostalgic for
-        old games (18+).
-      </p>
+          <h2>Who is it for?</h2>
+          <p>
+            Fans of indie and retro horror games, and people who are nostalgic
+            for old games (18+).
+          </p>
 
-      <h2>Research field</h2>
-      <ul>
-        <li>
-          PS1 rendering techniques and limitations: low-poly models, low-res
-          textures, vertex jitter, affine texture warping, dithering, fog, …
-        </li>
-        <li>
-          Blender workflow: low-poly modelling, retro shaders, lighting and
-          rendering in a PS1 style
-        </li>
-        <li>Horror art direction: atmosphere, spaces, low-poly characters</li>
-        <li>Character design: rigging and animation</li>
-        <li>Game UI design: title screen, HUD, menus and in-game interfaces</li>
-        <li>Visual storytelling in trailers</li>
-        <li>Sound design</li>
-        <li>
-          Post-processing in After Effects: VHS/CRT look, editing and UI
-          animation
-        </li>
-      </ul>
+          <h2>Research field</h2>
+          <ul>
+            <li>
+              PS1 rendering techniques and limitations: low-poly models, low-res
+              textures, vertex jitter, affine texture warping, dithering, fog, …
+            </li>
+            <li>
+              Blender workflow: low-poly modelling, retro shaders, lighting and
+              rendering in a PS1 style
+            </li>
+            <li>
+              Horror art direction: atmosphere, spaces, low-poly characters
+            </li>
+            <li>Character design: rigging and animation</li>
+            <li>
+              Game UI design: title screen, HUD, menus and in-game interfaces
+            </li>
+            <li>Visual storytelling in trailers</li>
+            <li>Sound design</li>
+            <li>
+              Post-processing in After Effects: VHS/CRT look, editing and UI
+              animation
+            </li>
+            <li>
+              Inspired by Chilla’s Art, Puppet Combo, Silent Hill, … games
+            </li>
+          </ul>
         </div>
       </section>
     </div>
 
     <aside class="col-side">
       <section class="box">
-        <div class="box-head"><h2>Research question</h2></div>
+        <div class="box-head">
+          <h2>Research question</h2>
+        </div>
         <div class="box-body research-q">
-      <p>
-        <em>
-          How can I recreate the PS1 horror aesthetic in Blender and combine it
-          with game UI and sound design to build tension and suggest a story in
-          a one-minute trailer for a fictional game?
-        </em>
-      </p>
+          <p>
+            <em>
+              How can I recreate the PS1 horror aesthetic in Blender and combine
+              it with game UI and sound design to build tension and suggest a
+              story in a one-minute trailer for a fictional horror game?
+            </em>
+          </p>
         </div>
       </section>
 
       <section class="box">
-        <div class="box-head"><h2>Deliverables</h2></div>
+        <div class="box-head">
+          <h2>Deliverables</h2>
+        </div>
         <div class="check-list-wrap">
-      <ul class="check-list">
-        <li>A teaser trailer of ± 1 minute, in 16:9, with sound design</li>
-        <li>A title screen for the game</li>
-        <li>
-          Game UI designs (HUD, in-game phone screen, menu) that appear in the
-          trailer
-        </li>
-        <li>
-          A mockup of a Steam store page where the game would live, with capsule
-          art
-        </li>
-        <li>Character design</li>
-        <li>This process blog</li>
-      </ul>
-        </div>
-      </section>
-
-      <section class="box">
-        <div class="box-head"><h2>Inspiration</h2></div>
-        <div class="box-body">
-      <p>
-        Chilla's Art, Puppet Combo and Silent Hill, among others.
-      </p>
+          <ul class="check-list">
+            <li>A teaser trailer of ± 1 minute, in 16:9, with sound design</li>
+            <li>A title screen for the game</li>
+            <li>
+              Game UI designs (HUD, in-game phone screen, menu) that appear in
+              the trailer
+            </li>
+            <li>
+              A mockup of a Steam store page where the game would live, with
+              capsule art
+            </li>
+            <li>Character design</li>
+            <li>This process blog</li>
+          </ul>
         </div>
       </section>
     </aside>
