@@ -28,18 +28,13 @@ export const deliverables = [
   'Rookies 2027 submission (and D&AD if applicable)',
 ];
 
+// Five broad categories, each with its own tag colour (text colour + soft background).
 export const categories = [
-  { id: 'reading', label: 'Reading & research' },
-  { id: 'interview', label: 'Interview / conversation' },
-  { id: 'visit', label: 'Visit / event' },
-  { id: 'experiment', label: 'Experiment' },
-  { id: 'iteration', label: 'Iteration' },
-  { id: 'styleboard', label: 'Moodboard / style' },
-  { id: 'usertest', label: 'User test' },
-  { id: 'feedback', label: 'Feedback' },
-  { id: 'method', label: 'Method & planning' },
-  { id: 'reflection', label: 'Reflection' },
-  { id: 'ideation', label: 'Brainstorm / ideation' },
+  { id: 'research', label: 'Research', hint: 'reading, interviews, visits', color: '#1f73c4', bg: '#e3f0fc' },
+  { id: 'ideation', label: 'Ideas & style', hint: 'brainstorms, moodboards, concepts', color: '#8a3fd1', bg: '#f1e7fc' },
+  { id: 'making', label: 'Making', hint: 'experiments, iterations', color: '#d35a12', bg: '#fdeadc' },
+  { id: 'feedback', label: 'Feedback & testing', hint: 'feedback, user tests', color: '#0f8a70', bg: '#dcf5ee' },
+  { id: 'planning', label: 'Planning & reflection', hint: 'method, pitches, reflections', color: '#b0256a', bg: '#fde4f0' },
 ] as const;
 
 export const outcomes = [
@@ -57,6 +52,9 @@ export const outcomes = [
   { code: 'OLR10-I-1', text: 'Has a critical and investigative attitude towards own creations' },
 ] as const;
 
-export const categoryLabel = (id: string) => categories.find((c) => c.id === id)?.label ?? id;
+export const category = (id: string) => categories.find((c) => c.id === id)!;
+export const categoryLabel = (id: string) => category(id)?.label ?? id;
+// Inline style that gives a .pill.cat its category colours
+export const catStyle = (id: string) => { const c = category(id); return c ? `--c:${c.color};--c-bg:${c.bg}` : ''; };
 
 export const url = (path: string) => import.meta.env.BASE_URL.replace(/\/$/, '') + path;

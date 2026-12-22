@@ -2,7 +2,7 @@
 title: "Kick-off"
 date: 2026-11-09
 phase: explore
-category: method
+category: planning
 outcomes: [OLR02-I-1, OLR06-I-1]
 tags: [planning, research]
 summary: "Went through the brief and set up a process blog."

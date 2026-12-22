@@ -2,7 +2,7 @@
 title: "Core project statement"
 date: 2026-12-09
 phase: explore
-category: method
+category: planning
 outcomes: [OLR01-I-1, OLR02-I-1, OLR06-I-1]
 tags: [core statement, research question, ps1, horror]
 summary: "The core project statement I handed in before the pitch: starting point, research question, research field and deliverables."

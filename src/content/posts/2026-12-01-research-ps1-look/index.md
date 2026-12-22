@@ -2,7 +2,7 @@
 title: "Research: the PS1 look and horror"
 date: 2026-12-01
 phase: explore
-category: reading
+category: research
 outcomes: [OLR05-I-1]
 tags: [research, ps1, horror]
 summary: "Where the PS1 look comes from (hardware limitations) and why it works so well for horror."

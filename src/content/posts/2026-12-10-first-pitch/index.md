@@ -2,7 +2,7 @@
 title: "Pitch: PS1 horror game trailer"
 date: 2026-12-10
 phase: explore
-category: method
+category: planning
 outcomes: [OLR01-I-1, OLR06-I-1]
 tags: [pitch, presentation, ps1, horror]
 summary: "Pitch day: presenting the PS1 horror game trailer, why I chose it, the concept, research question, styleboard and deliverables."

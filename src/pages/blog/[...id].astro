@@ -2,7 +2,7 @@
 import { getCollection, render } from 'astro:content';
 import { Image } from 'astro:assets';
 import Base from '../../layouts/Base.astro';
-import { categoryLabel, url } from '../../data/site';
+import { categoryLabel, catStyle, url } from '../../data/site';
 
 export async function getStaticPaths() {
   const posts = await getCollection('posts', (p) => !p.data.draft);
@@ -20,7 +20,7 @@ const d = post.data;
       <h1>{d.title}</h1>
       <div class="meta">
         <span class={`pill phase-${d.phase}`}>{d.phase === 'passion' ? 'Passion project' : 'Exploration'}</span>
-        <span class="pill">{categoryLabel(d.category)}</span>
+        <span class="pill cat" style={catStyle(d.category)}>{categoryLabel(d.category)}</span>
       </div>
       {d.summary && <p class="summary">{d.summary}</p>}
       {d.outcomes.length > 0 && (

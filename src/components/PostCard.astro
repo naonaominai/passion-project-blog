@@ -1,6 +1,6 @@
 ---
 import { Image } from 'astro:assets';
-import { categoryLabel, url } from '../data/site';
+import { categoryLabel, catStyle, url } from '../data/site';
 const { post } = Astro.props;
 const d = post.data;
 ---
@@ -8,7 +8,7 @@ const d = post.data;
   {d.cover && <Image src={d.cover} alt={d.coverAlt} width={600} />}
   <div class="meta">
     <span class={`pill phase-${d.phase}`}>{d.phase === 'passion' ? 'Passion project' : 'Exploration'}</span>
-    <span class="pill">{categoryLabel(d.category)}</span>
+    <span class="pill cat" style={catStyle(d.category)}>{categoryLabel(d.category)}</span>
   </div>
   <h3>{d.title}</h3>
   {d.summary && <p>{d.summary}</p>}
