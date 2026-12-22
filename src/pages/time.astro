@@ -1,0 +1,157 @@
+---
+import Base from '../layouts/Base.astro';
+import { phases } from '../data/site';
+import { getWeeklyHours, mondayOf } from '../lib/toggl';
+
+const today = new Date().toISOString().slice(0, 10);
+const from = phases[0].start;
+const end = phases[phases.length - 1].end;
+const to = today < end ? today : end;
+
+const { ok, error, weeks, total } = await getWeeklyHours(from, to);
+const thisWeek = mondayOf(today);
+const worked = weeks.filter((w) => w.hours > 0);
+const avg = worked.length ? total / worked.length : 0;
+// Week shown first: this week, or the last week in range.
+const initial = weeks.some((w) => w.start === thisWeek) ? thisWeek : weeks.at(-1)?.start;
+
+// Same scale for every week so weeks are comparable (at least 8 h tall).
+const allDays = weeks.flatMap((w) => w.days);
+const scale = Math.max(8, ...allDays.map((d) => d.hours));
+const gridLines = Array.from({ length: Math.floor(scale / 2) }, (_, i) => (i + 1) * 2);
+
+// One colour per task name, the same in every week.
+const palette = ['#ec3f8c', '#a988d8', '#ff8fbf', '#6c5bb5', '#f5a3c7', '#c46aa8', '#8fb0e8', '#e7739f'];
+const names = [...new Set(allDays.flatMap((d) => d.entries.map((e) => e.description)))];
+const colour = (name: string) => palette[names.indexOf(name) % palette.length];
+
+const h = (n: number) => (n >= 10 ? Math.round(n) : Math.round(n * 10) / 10).toString();
+const dur = (n: number) => {
+  const m = Math.round(n * 60);
+  return m < 60 ? `${m}m` : `${Math.floor(m / 60)}h${m % 60 ? ` ${String(m % 60).padStart(2, '0')}m` : ''}`;
+};
+const fmt = (s: string) => new Date(s).toLocaleDateString('en-GB', { day: 'numeric', month: 'short' });
+const dayName = (s: string) => new Date(s).toLocaleDateString('en-GB', { weekday: 'short' });
+const weekTitle = (w: { start: string; days: { date: string }[] }) => `${fmt(w.start)} – ${fmt(w.days[6].date)}`;
+/** Total hours per task name in a week, biggest first. */
+const tasks = (w: (typeof weeks)[number]) => {
+  const m = new Map<string, number>();
+  for (const d of w.days) for (const e of d.entries) m.set(e.description, (m.get(e.description) ?? 0) + e.hours);
+  return [...m].sort((a, b) => b[1] - a[1]);
+};
+const updated = new Date().toLocaleString('en-GB', { timeZone: 'Europe/Brussels', day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' });
+---
+<Base title="Time">
+  <section class="page-intro">
+    <h1>Time</h1>
+  </section>
+
+  <div class="stats time-stats">
+    <div class="stat"><b>{h(total)}</b><span class="label">hours in total</span></div>
+    <div class="stat"><b>{h(avg)}</b><span class="label">avg per active week</span></div>
+    <div class="stat"><b>{h(weeks.find((w) => w.start === thisWeek)?.hours ?? 0)}</b><span class="label">this week</span></div>
+  </div>
+
+  {ok ? (
+    <section class="box week-box">
+      <div class="box-head">
+        <button type="button" class="week-nav" data-step="-1" aria-label="Previous week">‹ <span>Previous</span></button>
+        <h2 id="week-title">Week of {weekTitle(weeks.find((w) => w.start === initial)!)}</h2>
+        <button type="button" class="week-nav" data-step="1" aria-label="Next week"><span>Next</span> ›</button>
+      </div>
+
+      {weeks.map((w) => (
+        <div class="week-detail" data-week={w.start} data-title={`Week of ${weekTitle(w)}`} hidden={w.start !== initial}>
+          <p class="week-total">
+            <b>{dur(w.hours)}</b> worked this week
+            {w.start === thisWeek && <span class="pill now-pill">This week</span>}
+          </p>
+
+          <div class="day-chart" style={`--scale:${scale}`}>
+            <div class="grid-lines" aria-hidden="true">
+              {gridLines.map((g) => <span style={`--at:${(g / scale) * 100}%`}>{g}h</span>)}
+            </div>
+            {w.days.map((d) => (
+              <div class:list={['day-col', d.date === today && 'today', d.date > today && 'future']} style={`--h:${(d.hours / scale) * 100}%`}>
+                <span class="val">{d.hours > 0 ? dur(d.hours) : ''}</span>
+                <div class="stack">
+                  {d.entries.map((e) => (
+                    <span class="seg" style={`--f:${e.hours};--c:${colour(e.description)}`} title={`${e.description} · ${e.start}–${e.stop} · ${dur(e.hours)}`}>
+                      {e.hours >= scale * 0.1 && <span>{e.description}</span>}
+                    </span>
+                  ))}
+                </div>
+                <span class="day-label"><b>{dayName(d.date)}</b> {fmt(d.date)}</span>
+              </div>
+            ))}
+          </div>
+
+          {w.hours > 0 ? (
+            <>
+              <ul class="task-legend">
+                {tasks(w).map(([name, hrs]) => (
+                  <li style={`--c:${colour(name)}`}><span class="dot"></span>{name} <b>{dur(hrs)}</b></li>
+                ))}
+              </ul>
+
+              <ol class="day-list">
+                {w.days.filter((d) => d.entries.length).map((d) => (
+                  <li class:list={[d.date === today && 'today']}>
+                    <div class="day-head">
+                      <span class="day-name">{dayName(d.date)} <span class="muted">{fmt(d.date)}</span></span>
+                      <span class="day-total">{dur(d.hours)}</span>
+                    </div>
+                    <ul class="entry-rows">
+                      {d.entries.map((e) => (
+                        <li style={`--c:${colour(e.description)}`}>
+                          <span class="when">{e.start}–{e.stop}</span>
+                          <span class="what"><span class="dot"></span>{e.description}</span>
+                          <span class="len">{dur(e.hours)}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  </li>
+                ))}
+              </ol>
+            </>
+          ) : (
+            <p class="week-empty muted">Nothing tracked this week.</p>
+          )}
+        </div>
+      ))}
+      <p class="updated muted">Synced from Toggl · {updated}</p>
+    </section>
+  ) : (
+    <section class="box">
+      <div class="box-head"><h2>This week</h2></div>
+      <p class="box-body muted">No Toggl data yet. It shows up after the next build.</p>
+      {import.meta.env.DEV && error && <p class="box-body muted"><code>{error}</code></p>}
+    </section>
+  )}
+</Base>
+
+<script>
+  const panels = [...document.querySelectorAll<HTMLElement>('.week-detail')];
+  const navs = [...document.querySelectorAll<HTMLButtonElement>('.week-nav')];
+  const title = document.getElementById('week-title');
+  let idx = Math.max(0, panels.findIndex((p) => !p.hidden));
+
+  function show(i: number, updateHash = true) {
+    if (i < 0 || i >= panels.length) return;
+    idx = i;
+    panels.forEach((p, j) => (p.hidden = j !== i));
+    if (title) title.textContent = panels[i].dataset.title ?? '';
+    navs.forEach((n) => (n.disabled = (n.dataset.step === '-1' && i === 0) || (n.dataset.step === '1' && i === panels.length - 1)));
+    if (updateHash) history.replaceState(null, '', '#week-' + panels[i].dataset.week);
+  }
+
+  navs.forEach((n) => n.addEventListener('click', () => show(idx + Number(n.dataset.step))));
+  document.addEventListener('keydown', (e) => {
+    if ((e.target as HTMLElement).closest('input, select, textarea')) return;
+    if (e.key === 'ArrowLeft') show(idx - 1);
+    if (e.key === 'ArrowRight') show(idx + 1);
+  });
+
+  const fromHash = panels.findIndex((p) => location.hash === '#week-' + p.dataset.week);
+  show(fromHash >= 0 ? fromHash : idx, false);
+</script>

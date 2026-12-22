@@ -7,6 +7,9 @@ on:
     branches: [ main ]
   # Allows you to run this workflow manually from the Actions tab on GitHub.
   workflow_dispatch:
+  # Rebuild every night so the Toggl hours on /time stay up to date (04:00 UTC)
+  schedule:
+    - cron: '0 4 * * *'
 
 # Allow this job to clone the repo and create a page deployment
 permissions:
@@ -27,8 +30,9 @@ jobs:
           # node-version: 24 # The specific version of Node that should be used to build your site. Defaults to 22. (optional)
           # package-manager: pnpm@latest # The Node package manager that should be used to install dependencies and build your site. Automatically detected based on your lockfile. (optional)
           # build-cmd: pnpm run build # The command to run to build your site. Runs the package build script/task by default. (optional)
-        # env:
-          # PUBLIC_POKEAPI: 'https://pokeapi.co/api/v2' # Use single quotation marks for the variable value. (optional)
+        env:
+          TOGGL_API_TOKEN: ${{ secrets.TOGGL_API_TOKEN }}
+          TOGGL_PROJECT: ${{ secrets.TOGGL_PROJECT }}
 
   deploy:
     needs: build
