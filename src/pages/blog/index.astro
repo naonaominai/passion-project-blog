@@ -5,27 +5,40 @@ import PostCard from '../../components/PostCard.astro';
 import { categories } from '../../data/site';
 
 const posts = (await getCollection('posts', (p) => !p.data.draft)).sort((a, b) => +b.data.date - +a.data.date);
-const used = categories.filter((c) => posts.some((p) => p.data.category === c.id));
+const count = (id: string) => posts.filter((p) => p.data.category === id).length;
+const used = categories.filter((c) => count(c.id) > 0);
 ---
 <Base title="Log">
   <h1>Log</h1>
-  <p class="muted">Everything I read, try, test and learn — newest first.</p>
-  <div class="filters" id="filters">
-    <button class="pill" data-cat="all" aria-pressed="true">All</button>
-    {used.map((c) => <button class="pill" data-cat={c.id} aria-pressed="false">{c.label}</button>)}
+  <p class="muted">Everything I read, try, test and learn.</p>
+  <div class="log-tools">
+    <div class="filters" id="filters">
+      <button class="pill" data-cat="all" aria-pressed="true">All <span class="count">{posts.length}</span></button>
+      {used.map((c) => <button class="pill" data-cat={c.id} aria-pressed="false">{c.label} <span class="count">{count(c.id)}</span></button>)}
+    </div>
+    <label class="sort">
+      <span class="muted">Sort</span>
+      <select id="sort">
+        <option value="desc">Newest first</option>
+        <option value="asc">Oldest first</option>
+      </select>
+    </label>
   </div>
   <div class="grid" id="posts">{posts.map((p) => <PostCard post={p} />)}</div>
   <p id="empty" class="muted" hidden>No entries in this category yet.</p>
 </Base>
 <script>
   const buttons = document.querySelectorAll<HTMLButtonElement>('#filters button');
-  const cards = document.querySelectorAll<HTMLElement>('#posts .card');
+  const grid = document.getElementById('posts')!;
+  const items = Array.from(grid.querySelectorAll<HTMLElement>('.card'));
   const empty = document.getElementById('empty')!;
+  const sort = document.getElementById('sort') as HTMLSelectElement;
+
   buttons.forEach((b) =>
     b.addEventListener('click', () => {
       buttons.forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
       let n = 0;
-      cards.forEach((c) => {
+      items.forEach((c) => {
         const show = b.dataset.cat === 'all' || c.dataset.category === b.dataset.cat;
         c.hidden = !show;
         if (show) n++;
@@ -33,4 +46,11 @@ const used = categories.filter((c) => posts.some((p) => p.data.category === c.id
       empty.hidden = n > 0;
     })
   );
+
+  sort.addEventListener('change', () => {
+    const dir = sort.value === 'asc' ? 1 : -1;
+    items
+      .sort((a, b) => dir * (Number(a.dataset.date) - Number(b.dataset.date)))
+      .forEach((el) => grid.appendChild(el));
+  });
 </script>

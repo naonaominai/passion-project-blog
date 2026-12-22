@@ -9,7 +9,6 @@ const today = new Date().toISOString().slice(0, 10);
 const nextIdx = milestones.findIndex((m) => m.date >= today);
 const jury = new Date('2027-02-08');
 const daysToJury = Math.ceil((+jury - Date.now()) / 864e5);
-const outcomesCovered = new Set(posts.flatMap((p) => p.data.outcomes)).size;
 ---
 <Base>
   <section class="hero">
@@ -17,7 +16,6 @@ const outcomesCovered = new Set(posts.flatMap((p) => p.data.outcomes)).size;
     <p class="lead">{site.tagline}</p>
     <div class="stats">
       <div class="stat"><b>{posts.length}</b><span class="label muted">Entries</span></div>
-      <div class="stat"><b>{outcomesCovered}/12</b><span class="label muted">Outcomes evidenced</span></div>
       {daysToJury > 0 && <div class="stat"><b>{daysToJury}</b><span class="label muted">Days to jury (8 Feb)</span></div>}
     </div>
   </section>

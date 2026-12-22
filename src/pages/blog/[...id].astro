@@ -14,21 +14,24 @@ const d = post.data;
 ---
 <Base title={d.title} description={d.summary}>
   <article class="post">
-    <p><a class="mono muted" href={url('/blog')}>← Log</a></p>
-    <div class="meta">
-      <span class={`pill phase-${d.phase}`}>{d.phase === 'passion' ? 'Passion project' : 'Exploration'}</span>
-      <span class="pill">{categoryLabel(d.category)}</span>
-      <span class="mono muted">{d.date.toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' })}</span>
-    </div>
-    <h1>{d.title}</h1>
+    <p class="back"><a class="muted" href={url('/blog')}>← Log</a></p>
+    <header class="post-head">
+      <p class="date muted">{d.date.toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' })}</p>
+      <h1>{d.title}</h1>
+      <div class="meta">
+        <span class={`pill phase-${d.phase}`}>{d.phase === 'passion' ? 'Passion project' : 'Exploration'}</span>
+        <span class="pill">{categoryLabel(d.category)}</span>
+      </div>
+      {d.summary && <p class="summary">{d.summary}</p>}
+      {d.outcomes.length > 0 && (
+        <div class="meta outcomes-row">
+          <span class="muted">Learning outcomes</span>
+          {d.outcomes.map((o) => <a class="pill outcome" href={url(`/outcomes#${o}`)}>{o}</a>)}
+        </div>
+      )}
+    </header>
     {d.cover && <Image class="cover" src={d.cover} alt={d.coverAlt} width={1200} />}
     <div class="prose"><Content /></div>
-    {d.outcomes.length > 0 && (
-      <div class="section">
-        <p class="label muted">Evidence for</p>
-        <div class="meta">{d.outcomes.map((o) => <a class="pill outcome" href={url(`/outcomes#${o}`)}>{o}</a>)}</div>
-      </div>
-    )}
     {d.tags.length > 0 && <p class="mono muted">{d.tags.map((t) => `#${t}`).join('  ')}</p>}
   </article>
 </Base>

@@ -9,11 +9,11 @@ summary: "A first brainstorm of possible concepts, then working out two directio
 draft: false
 ---
 
-# Part 1: rough ideas (18 November)
+## Part 1: rough ideas (18 November)
 
 A first brainstorm of possible concepts.
 
-## Horror game trailer
+### Horror game trailer
 
 - In Blender
 - Low poly
@@ -32,7 +32,7 @@ A first brainstorm of possible concepts.
 
 </div>
 
-## Title sequence
+### Title sequence
 
 - In a collage style
 - For a series or film
@@ -50,7 +50,7 @@ A first brainstorm of possible concepts.
 
 </div>
 
-## Explainer video in collage style
+### Explainer video in collage style
 
 - Ideas
   - The history of cats
@@ -68,17 +68,17 @@ A first brainstorm of possible concepts.
 
 </div>
 
-## Cooking game
+### Cooking game
 
 - In Blender
 - Low poly
 - Pixel-like
 
-# Part 2: working out two directions (24 November)
+## Part 2: working out two directions (24 November)
 
 Working out two directions: a PS1 horror game trailer and a collage explainer video.
 
-## Idea 1: horror game trailer
+### Idea 1: horror game trailer
 
 - **What**
   - A trailer of about 2 minutes for a PS1-style horror game
@@ -105,9 +105,9 @@ Working out two directions: a PS1 horror game trailer and a collage explainer vi
 
 </div>
 
-## Idea 2: explainer video
+### Idea 2: explainer video
 
-### The history of cats
+#### The history of cats
 
 - **What**
   - A 3 to 4 minute collage video
@@ -123,7 +123,7 @@ Working out two directions: a PS1 horror game trailer and a collage explainer vi
   - Comic timing
   - Storytelling
 
-### The history of the bicycle
+#### The history of the bicycle
 
 - **What**
   - A 3 to 4 minute collage video
@@ -139,7 +139,7 @@ Working out two directions: a PS1 horror game trailer and a collage explainer vi
   - Comic timing
   - Storytelling
 
-### The history of Christmas
+#### The history of Christmas
 
 - **What**
   - A 3 to 4 minute collage video
@@ -160,6 +160,6 @@ Working out two directions: a PS1 horror game trailer and a collage explainer vi
 ![alt text](informative-reference01.png)
 ![alt text](informative-reference02.png)
 ![alt text](informative-reference03.png)
+![alt text](informative-reference04.png)
 
 </div>
-![alt text](informative-reference04.png)
