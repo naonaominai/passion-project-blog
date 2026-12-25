@@ -1,9 +1,9 @@
 ---
 title: "Tutorials: low-poly modelling in Blender"
-date: 2026-12-25
+date: 2026-12-24
 phase: explore
 category: research
-outcomes: [OLR03-I-1, OLR05-I-1]
+outcomes: [OLR03-I-1, OLR05-I-1, OLR07-I-2]
 tags: [blender, low-poly, tutorial, ps1, texturing, rendering]
 summary: "Following Illusion Of Mana's low-poly Blender tutorials to make a ramen cup: UV mapping a pixel texture, live texturing and render settings for a chunky retro look."
 draft: false
@@ -111,6 +111,37 @@ The settings below give that chunky, retro low-poly look. Most of them come down
 - **Post Processing → Dither: 0**
   - Dither adds a bit of noise to the image to hide banding in smooth colour gradients
   - With flat pixel colours, that noise only makes the pixels dirty, so setting it to 0 keeps every colour clean
+
+## What I'd change for my own project
+
+The tutorial is made for a cute pixel-art object. My trailer is going to be horror, with a style closer to photo textures, so I don't think every setting carries over.
+
+### Closest vs. Linear
+
+- The tutorial uses Closest because the texture is pixel art
+- PS1 horror games like Silent Hill did use photo-based textures, they were just very small (often 64×64 to 256×256 px) with few colours
+- → So photo textures and Closest go together fine. The low resolution is what makes the look, not the type of texture
+  - Closest on a sharp, high-resolution photo would just look like a modern render
+- To do: test the same photo texture at full resolution vs. scaled down, with Linear vs. Closest
+
+### Lighting
+
+- The tutorial uses **Flat** lighting: no shading, all light and shadow is painted into the texture
+  - For my project that would mean painting the lighting into every texture myself, which is a lot of work
+  - And it would be static: in my styleboard the only light is a warm light source like a lighter, which should be able to move and flicker
+- Workbench can't use the lights in your scene at all (only Studio, MatCap or Flat)
+- The PS1 did have real lighting, just a cheap version
+  - Light was calculated per vertex (the corner points) and blended across the face (Gouraud shading)
+  - No reflections, no real shadows, no bounce light
+  - e.g. the flashlight in Silent Hill
+- → So for my project I'd rather render with **Eevee**, but keep it lo-fi:
+  - Real lights in the scene, e.g. one point light as the lighter, with a flickering strength
+  - No reflections on the materials: Roughness 1 and Specular 0 (or a Diffuse BSDF)
+  - Keep the rest of the tutorial's settings: Closest, low resolution, Standard view transform, dither 0
+  - Film → Filter Size 0, to get as close as possible to no anti-aliasing
+  - Fog and darkness to hide what's further away
+- Photo textures help here too: a photo already has some of its own shading (dirt in corners, shadows in cracks), so I don't have to paint that myself
+- To do: compare Workbench Flat vs. Eevee with full lighting vs. Eevee with PS1-style settings
 
 ## What I take away from this
 

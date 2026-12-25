@@ -62,5 +62,3 @@ As for deliverables: the trailer itself, the title screen and UI designs, a Stea
 ## 7. Thank you
 
 ![Closing slide](slide-7.png)
-
-<!-- TODO: add the feedback from the pitch and the reflection with my coach -->
